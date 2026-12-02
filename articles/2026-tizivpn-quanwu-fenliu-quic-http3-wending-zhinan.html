@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 TiziVPN 使用与稳连指南：全屋分流配置、QUIC HTTP3 抗切换与晚高峰机场选型实操</title>
+  <meta name="description" content="围绕“TiziVPN”“如何使用tizivpn”“2026 梯子推荐”“稳定梯子推荐”“2026 机场推荐”“稳定机场推荐”“靠谱机场推荐”以及“ikuai 全屋分流”“QUIC HTTP3”展开，解析多设备分流隔离、弱网抗切换与晚高峰防卡顿自检清单。">
+  <meta name="keywords" content="TiziVPN,如何使用tizivpn,2026 梯子推荐,稳定梯子推荐,2026 机场推荐,稳定机场推荐,靠谱机场推荐,ikuai 全屋分流,全屋分流,QUIC HTTP3,便宜机场推荐,高性价比机场推荐,月付机场推荐,流量包机场推荐">
+  <meta property="og:title" content="2026 TiziVPN 使用与稳连指南：全屋分流配置、QUIC HTTP3 抗切换与晚高峰机场选型实操">
+  <meta property="og:description" content="围绕“TiziVPN”“如何使用tizivpn”“2026 梯子推荐”“稳定梯子推荐”“2026 机场推荐”“稳定机场推荐”“靠谱机场推荐”以及“ikuai 全屋分流”“QUIC HTTP3”展开，解析多设备分流隔离、弱网抗切换与晚高峰防卡顿自检清单。">
+  <meta property="og:url" content="https://tizivpn.net/articles/2026-tizivpn-quanwu-fenliu-quic-http3-wending-zhinan.html">
+  <meta property="og:image" content="https://tizivpn.net/assets/logo_globe_preview.jpg">
+  <meta property="og:type" content="article">
+  <meta name="author" content="网络评测实验室">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://tizivpn.net/articles/2026-tizivpn-quanwu-fenliu-quic-http3-wending-zhinan.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/css/tailwind.min.css" as="style">
+  <link rel="stylesheet" href="/css/tailwind.min.css">
+  <style>
+    svg { max-width: 100%; }
+    body { background-color: #F8FAFC; color: #0F172A; }
+    .prose h2 { color: #09090B; font-weight: 800; font-size: 1.35rem; margin-top: 2.2rem; margin-bottom: 0.9rem; border-bottom: 2px solid #E2E8F0; padding-bottom: 0.5rem; }
+    .prose h3 { color: #1E293B; font-weight: 700; font-size: 1.15rem; margin-top: 1.6rem; margin-bottom: 0.6rem; }
+    .prose h4 { color: #1E293B; font-weight: 700; font-size: 1rem; margin-top: 1.2rem; margin-bottom: 0.4rem; }
+    .prose p { margin-bottom: 1.1rem; line-height: 1.8; color: #334155; }
+    .prose ul, .prose ol { margin-bottom: 1.2rem; padding-left: 1.4rem; color: #334155; }
+    .prose li { margin-bottom: 0.45rem; line-height: 1.7; }
+    .prose code { background: #F1F5F9; border: 1px solid #CBD5E1; padding: 0.15rem 0.35rem; border-radius: 0.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; color: #0F172A; }
+    .prose pre { background: #0F172A; color: #F8FAFC; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin-bottom: 1.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.5; }
+    .prose pre code { background: transparent; border: none; padding: 0; color: inherit; }
+    .prose table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.85rem; }
+    .prose th { background: #F1F5F9; border: 1px solid #CBD5E1; padding: 0.6rem 0.8rem; text-align: left; font-weight: 700; color: #0F172A; }
+    .prose td { border: 1px solid #E2E8F0; padding: 0.55rem 0.8rem; color: #334155; }
+    .prose blockquote { border-left: 4px solid #2563EB; background: #EFF6FF; padding: 0.85rem 1.15rem; border-radius: 0 0.375rem 0.375rem 0; margin-bottom: 1.4rem; color: #1E3A8A; font-size: 0.9rem; line-height: 1.7; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "2026 TiziVPN 使用与稳连实操指南：全屋分流规则、QUIC 弱网抗切换与晚高峰节点选型",
+        "description": "围绕“TiziVPN”“如何使用tizivpn”“2026 梯子推荐”“稳定梯子推荐”“2026 机场推荐”“稳定机场推荐”“靠谱机场推荐”以及“ikuai 全屋分流”“QUIC HTTP3”展开，解析多设备分流隔离、弱网抗切换与晚高峰防卡顿自检清单。",
+        "author": {
+          "@type": "Organization",
+          "name": "网络评测实验室",
+          "url": "https://tizivpn.net/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "NODE REPORT Research Group",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://tizivpn.net/logo.svg"
+          }
+        },
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02T17:46:00+08:00",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": "https://tizivpn.net/articles/2026-tizivpn-quanwu-fenliu-quic-http3-wending-zhinan.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://tizivpn.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "深度文献库",
+            "item": "https://tizivpn.net/#view-papers"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "2026 TiziVPN 使用与稳连实操指南：全屋分流规则、QUIC 弱网抗切换与晚高峰节点选型",
+            "item": "https://tizivpn.net/articles/2026-tizivpn-quanwu-fenliu-quic-http3-wending-zhinan.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 TiziVPN 使用与稳连指南：全屋分流配置、QUIC HTTP3 抗切换与晚高峰机场选型实操">
+  <meta name="twitter:description" content="围绕“TiziVPN”“如何使用tizivpn”“2026 梯子推荐”“稳定梯子推荐”“2026 机场推荐”“稳定机场推荐”“靠谱机场推荐”以及“ikuai 全屋分流”“QUIC HTTP3”展开，解析多设备分流隔离、弱网抗切换与晚高峰防卡顿自检清单。">
+  <meta name="twitter:image" content="https://tizivpn.net/assets/logo_globe_preview.jpg">
+</head>
+<body id="top" class="min-h-screen flex flex-col font-sans selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- 顶部学术导航 -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/90 border-b border-slate-300 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center space-x-2.5 text-[#0F172A] hover:text-blue-700 transition-colors text-xs sm:text-sm font-bold group">
+        <svg class="w-4 h-4 text-slate-500 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        <span>返回白皮书天梯总榜</span>
+      </a>
+
+      <div class="flex items-center space-x-3 text-xs font-mono text-slate-600">
+        <span class="px-2.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[#0F172A] font-bold">ARTICLES-2026</span>
+        <span class="hidden sm:inline font-bold text-emerald-700">● PEER-REVIEWED</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 正文主体 -->
+  <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 py-10 w-full">
+    
+    <!-- 面包屑导航 -->
+    <nav class="text-xs font-mono text-slate-500 mb-6 flex items-center space-x-2">
+      <a href="../index.html" class="hover:text-blue-700">首页</a>
+      <span>/</span>
+      <a href="../index.html#view-papers" class="hover:text-blue-700">深度文献库</a>
+      <span>/</span>
+      <span class="text-[#09090B] font-bold">2026-tizivpn-quanwu-fenliu-quic-http3-wending-zhinan</span>
+    </nav>
+
+    <!-- 文章正文区域 -->
+    <div class="bg-white rounded-xl border border-slate-300 shadow-sm max-w-4xl mx-auto">
+      <article class="max-w-4xl mx-auto px-4 py-8 sm:px-8 sm:py-10">
+        <header class="mb-10 border-b border-gray-200 pb-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200 mb-4">
+            <span>全屋分流与稳连实操 · 2026年度指南</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 leading-tight text-slate-900">2026 TiziVPN 使用与稳连实操指南：全屋分流规则、QUIC 弱网抗切换与晚高峰节点选型</h1>
+          <div class="text-sm text-gray-500 flex flex-wrap gap-4 items-center">
+            <span>发布日期：2026-12-02</span>
+            <span>核心议题：全屋分流 · QUIC HTTP3 · 晚高峰稳连 · 多设备隔离</span>
+          </div>
+        </header>
+
+        <section class="prose max-w-none text-gray-800 leading-relaxed space-y-8 text-base">
+          <p class="text-lg leading-relaxed font-normal text-slate-700">在 2026 年，不少用户在搜索“TiziVPN”“如何使用tizivpn”“2026 梯子推荐”“稳定梯子推荐”“2026 机场推荐”“稳定机场推荐”以及“靠谱机场推荐”时，已经不再满足于单台手机偶尔连得上，而是希望家里或办公环境下的多台电脑、手机、平板都能顺畅运行，同时在宽带与移动网络切换、浏览支持 QUIC 与 HTTP3 的现代网站时保持低延迟、不掉线。</p>
+
+          <p class="text-base leading-relaxed text-slate-700">把全屋与单机的国内外分流边界、QUIC 传输特性以及晚高峰（20:00—23:00）选型标准理顺，日常跨区访问与多设备协同会稳定很多。</p>
+
+          <h2 class="text-2xl font-bold mt-10 mb-4 border-l-4 border-blue-600 pl-4 text-slate-900">一、 为什么多设备分流与现代协议场景下，容易出现断流或卡顿？</h2>
+          <p>在对比“TiziVPN”“稳定梯子推荐”和“稳定机场推荐”的实际表现时，常见体验落差主要源于以下三点：</p>
+
+          <div class="space-y-4 my-6">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                1. 晚高峰（20:00—23:00）国际出口拥堵放大 UDP 与长连接丢包
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                晚上八点到十一点是全网用网高峰期。现代网页与视频大量采用基于 UDP 的 QUIC 与 HTTP3 传输以加快首屏加载，但如果底层跨境线路在晚高峰本身存在丢包或对大流量 UDP 限速，就会出现视频反复降画质、网页加载转圈或切网时连接中断。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                2. 多设备切换或节点地区频繁跳变引发风控校验
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                无论是使用路由层面的全屋分流（如 iKuai 搭配旁路分流），还是手机与电脑各自运行客户端，如果不同设备连向不同国家或地区的节点，或者短时间内频繁跨区切换，不仅会打断传输会话，还容易触发常用平台的地区风控或二次验证。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                3. 本地分流未隔离或多客户端抢占端口导致规则冲突
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                如果家庭网关已经做了分流，终端设备上又同时开着多款代理软件或浏览器插件抢占本地端口，或者国内外直连规则没有理顺，就会造成国内网站变慢、局域网设备无法互访以及规则频繁失效。
+              </p>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-bold mt-10 mb-4 border-l-4 border-blue-600 pl-4 text-slate-900">二、 评估“2026 梯子推荐”与“稳定机场推荐”时，重点看哪几个维度？</h2>
+          <p>面对“2026 梯子推荐”“稳定梯子推荐”“2026 机场推荐”“稳定机场推荐”以及“靠谱机场推荐”时，建议重点关注以下三个维度：</p>
+
+          <div class="space-y-4 my-6">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                1. 晚高峰（20:00—23:00）低丢包与持续连接稳健度
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                晚八点到十一点是检验线路质量的黄金时段。真正适合作为主力或全屋分流出口的方案，看重的不是非高峰期的单次测速峰值，而是晚高峰下低丢包、不断线、长连接稳健。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>
+                2. 常用地区节点充足、支持多端固定同一区域
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                选择常用地区节点布局清晰、维护及时的服务商，日常在全屋出口或主力设备上固定使用 1 到 2 个延迟低、表现稳的地区节点，避免短时间内跨地区频繁跳变。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                3. 套餐周期设计与实际用量匹配度
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                在对比“便宜机场推荐”“高性价比机场推荐”“月付机场推荐”与“流量包机场推荐”时，建议优先从月付或短周期方案入手实测晚高峰真实表现，警惕明显违背成本的低价长周期套餐，再结合每月实际用量决定续费周期。
+              </p>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-bold mt-10 mb-4 border-l-4 border-blue-600 pl-4 text-slate-900">三、 分流隔离、节点固定与异常处理实操</h2>
+          <p>把网络分流层级与客户端使用习惯理顺，能显著减少规则冲突与连接抖动：</p>
+
+          <div class="space-y-4 my-6">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                1. 理顺国内外直连分流，保持单一主用出口或客户端
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                在分流网关或主力客户端中开启清晰的国内外与局域网直连分流规则，让国内访问与内网设备走直连，只让目标海外流量走代理；同时保证同一设备上只运行单一主用客户端，避免网关分流与本机多款工具重复代理或抢占端口。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-600"></span>
+                2. 固定常用地区节点，减少中途跨区跳变
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                针对常用平台与日常工作流，选定 1 到 2 个延迟低、连接稳的地区节点固定使用，减少频繁跨区跳变带来的连接重置或额外验证。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                3. 遇到页面加载超时、掉线或切网断流时，按顺序快速排查
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                先用国内网页或手机 4G/5G 热点做 30 秒对照，排除本地宽带、主路由或运营商波动；若确认是单条节点波动，再更新订阅与分流规则，并在同区域内切换另一条备用节点测试。
+              </p>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-bold mt-10 mb-4 border-l-4 border-blue-600 pl-4 text-slate-900">四、 长期使用中的安全防护、防跑路与主备容灾原则</h2>
+          <p>在筛选“2026 梯子推荐”“2026 机场推荐”与各类“靠谱机场推荐”时，务必守住以下风控底线：</p>
+
+          <div class="space-y-4 my-6">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                1. 远离明显违背成本的低价长周期套餐，坚持月付或短周期起步
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                高质量跨境线路与持续运维都有刚性成本，明显脱离成本规律的“超低价包年/多年”或过度夸大宣传往往伴随高风险。首次入手优先选月付或短周期方案，重点实测晚高峰（20:00—23:00）真实表现后再作决定。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                2. 保护订阅链接与账号独立性，严防凭证泄露
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                订阅链接中包含节点与鉴权信息，切勿上传至公开群聊、共享文档或不明在线订阅转换工具中。账号尽量使用独立邮箱与单独强密码，不与常用主账号、工作账号或支付账号混用；客户端从正规或可信渠道获取。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                3. 保留低成本备用线路，应对高峰波动与临时维护
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                无论是主力服务还是全屋出口节点，都可能遇到临时维护、节假日拥堵或局部链路波动。提前准备一套低成本或灵活可用的备用线路，在主力线路波动时能迅速切换。
+              </p>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-bold mt-10 mb-4 border-l-4 border-blue-600 pl-4 text-slate-900">五、 2026 年 TiziVPN 多设备分流与日常稳连自检清单</h2>
+          <p>在部署分流规则、导入订阅或晚高峰高频使用前，可以对照以下五点快速核对一遍：</p>
+
+          <ul class="space-y-3 my-6">
+            <li class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 font-bold">晚高峰连接稳健度：</strong>所选节点在晚高峰（20:00—23:00）下是否低丢包、不断线，且已通过月付或短周期完成实测？
+            </li>
+            <li class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 font-bold">节点地区一致性：</strong>全屋与多设备是否针对常用场景固定了 1 到 2 个延迟低、连接稳的地区节点，避免跨区频繁跳变？
+            </li>
+            <li class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 font-bold">分流与单一客户端：</strong>是否开启了清晰的国内外直连分流规则，且单台设备上无多款代理工具或插件抢占端口？
+            </li>
+            <li class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 font-bold">订阅与账号安全：</strong>个人订阅链接是否妥善保密、未上传至公开群聊或不明转换工具？账号是否使用了独立邮箱与强密码并做好隔离？
+            </li>
+            <li class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 font-bold">主备容灾就位：</strong>手里是否保留了一套低成本备用线路，确保在主力节点维护或高峰拥堵时能够快速接管？
+            </li>
+          </ul>
+
+          <h2 class="text-2xl font-bold mt-10 mb-4 border-l-4 border-blue-600 pl-4 text-slate-900">结语</h2>
+          <p class="text-base leading-relaxed text-slate-700">在 2026 年，真正实用的“TiziVPN”“2026 梯子推荐”与“2026 机场推荐”指南，核心在于把晚高峰低丢包稳定连接、克制的节点地区一致性、清晰的国内外分流隔离以及短周期实测、凭证安全与主备容灾落实到位。把这些基础设置理顺，日常多设备使用会稳健很多。</p>
+        </section>
+      </article>
+    </div>
+
+    <!-- 返回顶部与翻页导航 -->
+    <div class="mt-8 flex items-center justify-between text-xs font-bold text-slate-600">
+      <a href="../index.html" class="inline-flex items-center hover:text-blue-700 transition-colors">
+        ← 返回天梯榜单与文献列表
+      </a>
+      <a href="#top" class="hover:text-blue-700 transition-colors">
+        返回顶部 ↑
+      </a>
+    </div>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-white border-t border-slate-300 text-xs text-[#27272A] py-8 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        © 2026 NODE REPORT INITIATIVE · 节点白皮书学术智库. 保留所有研究知识产权.
+      </div>
+      <div class="flex items-center space-x-4 font-mono text-[11px]">
+        <a href="../index.html" class="text-blue-700 font-bold hover:underline">天梯总榜</a><span class="text-slate-300 mx-1.5">|</span><a href="../index.html#view-papers" class="text-blue-700 font-bold hover:underline">文献智库</a><span class="text-slate-300 mx-1.5">|</span><a href="../sitemap.xml" class="text-slate-500 hover:underline">站点地图</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
