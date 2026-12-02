@@ -7,8 +7,8 @@
   <!-- SEO & 元数据规范 -->
   <title>节点白皮书 - 2026 机场推荐与梯子推荐 · 稳定专线及网络协议评测基准</title>
   <link rel="canonical" href="https://tizivpn.net/">
-  <meta name="description" content="节点白皮书专注提供客观透明的 2026 机场推荐与 2026 梯子推荐实测基准，涵盖稳定机场推荐、稳定梯子推荐、科学上网软件推荐、月付机场推荐、流量包机场推荐与晚高峰稳定机场天梯榜。系统拆解 QUIC / HTTP/3 与主流加密传输协议在晚高峰（20:00—23:00）的连接稳定性、1x 倍率不降速评估及客户端基础分流要点。">
-  <meta name="keywords" content="节点白皮书, 机场推荐, 2026 机场推荐, 机场推荐 2026, 梯子推荐, 2026 梯子推荐, 稳定机场推荐, 稳定梯子推荐, 便宜机场推荐, 专线机场推荐, 科学上网软件推荐, 晚高峰稳定机场, 流量包机场推荐, 月付机场推荐, QUIC HTTP3">
+  <meta name="description" content="节点白皮书（TiziVPN）专注提供客观透明的 2026 机场推荐与 2026 梯子推荐实测基准，涵盖稳定机场推荐、靠谱机场推荐、稳定梯子推荐、全屋分流与 QUIC HTTP3 传输调优指南。系统拆解晚高峰（20:00—23:00）低丢包稳连、多设备直连分流隔离、月付实测防跑路与流量包规格评估。">
+  <meta name="keywords" content="节点白皮书, TiziVPN, 如何使用tizivpn, 2026 机场推荐, 稳定机场推荐, 靠谱机场推荐, 2026 梯子推荐, 稳定梯子推荐, 全屋分流, ikuai 全屋分流, QUIC HTTP3, MPQUIC, ATSSS, 晚高峰稳定机场, 月付机场推荐">
   <meta name="author" content="NODE REPORT Research Group">
 
   <!-- Open Graph 社交元数据 -->
@@ -1686,9 +1686,9 @@
               </p>
             </div>
             <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
-              <div class="font-bold text-sm text-[#09090B] mb-2">3. 客户端基础上手与国内外直连分流</div>
+              <div class="font-bold text-sm text-[#09090B] mb-2">3. 全屋/多设备直连分流与晚高峰稳连要点</div>
               <p>
-                桌面与移动端使用主流客户端（如 Clash Verge Rev、Sing-box、Shadowrocket、v2rayN）时，核心流程为“导入订阅链接 ➔ 更新订阅与规则集 ➔ 切换为规则模式（Rule / Config）”。务必开启 <code>geosite:cn</code> 与 <code>geoip:cn</code> 国内直连（DIRECT），既能防止国内银行、网盘与视频 App 绕远路降速，也能避免宝贵的境外流量包被无谓消耗。
+                无论参考节点白皮书（TiziVPN）评测使用桌面/移动端客户端，还是借助 iKuai + OpenWrt 进行<strong>全屋分流</strong>，都应先开启 <code>geosite:cn</code> 与 <code>geoip:cn</code> 国内外直连规则并保持单设备仅运行一个主客户端，避免多客户端抢占端口；同时固定 1 到 2 个常用地区节点减少跨区跳变，重点考察晚高峰（20:00—23:00）低丢包与持续稳连，并坚持月付或短周期实测防跑路。
               </p>
             </div>
           </div>

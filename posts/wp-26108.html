@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>主路由 iKuai + 旁路由 OpenWrt 拓扑搭建：全屋分流与 MosDNS 防污染 - 节点白皮书</title>
-  <meta name="description" content="针对追求极致网络稳定性的极客与家庭影音发烧友，单一设备承担路由与代理往往会导致CPU过载、流媒体分流紊乱与DNS投毒污染。本文深入讲解基于“iKuai主路由 + OpenWrt旁路由”的双软路由黄金拓扑架构，详解物理接口规划、DHCP网关定向下发、MosDNS无污染分流配置与全屋设备透明代理的保姆级搭建流程。">
-  <meta name="keywords" content="主路由iKuai,旁路由OpenWrt,软路由科学上网,MosDNS防污染,透明网关配置,家庭2.5G内网,PassWall设置">
+  <meta name="description" content="深入讲解基于“iKuai 主路由 + OpenWrt 旁路由”的家庭全屋分流黄金拓扑，结合 MosDNS 无污染分流、QUIC HTTP3 传输适配与 2026 机场推荐 / 稳定梯子推荐晚高峰（20:00—23:00）稳连策略，解决多设备端口冲突与丢包卡顿。">
+  <meta name="keywords" content="主路由iKuai,全屋分流,ikuai 全屋分流,旁路由OpenWrt,MosDNS防污染,2026 机场推荐,稳定机场推荐,靠谱机场推荐,2026 梯子推荐,稳定梯子推荐,QUIC HTTP3">
   <meta property="og:title" content="主路由 iKuai + 旁路由 OpenWrt 拓扑搭建：全屋分流与 MosDNS 防污染">
   <meta property="og:description" content="针对追求极致网络稳定性的极客与家庭影音发烧友，单一设备承担路由与代理往往会导致CPU过载、流媒体分流紊乱与DNS投毒污染。本文深入讲解基于“iKuai主路由 + OpenWrt旁路由”的双软路由黄金拓扑架构，详解物理接口规划、DHCP网关定向下发、MosDNS无污染分流配置与全屋设备透明代理的保姆级搭建流程。">
   <meta property="og:url" content="https://tizivpn.net/posts/wp-26108.html">
@@ -288,6 +288,15 @@ plugins:
       <ul>
         <li><strong>光猫改桥接（Bridge）</strong>：强烈建议致电运营商客服将光猫改为纯桥接模式，由 iKuai 主路由进行 PPPoE 拨号，获取独立的公网 IPv4/IPv6 地址，大幅减少一层 NAT 转换延迟并释放端口映射能力。</li>
         <li><strong>基于 802.1Q 的 VLAN 划分</strong>：使用一台百元级网管型交换机（如水星 SG105 Pro 或 TP-Link TL-SG108E），将单条物理网线划分为 WAN VLAN（例如 VLAN 10）与 LAN VLAN（例如 VLAN 20），在逻辑上实现双线复用，在千兆带宽下损耗几乎可以忽略不计。</li>
+      </ul>
+
+      <h2>七、 如何兼顾全屋分流、QUIC 传输优化与晚高峰稳连？</h2>
+      <p>在完成 iKuai + OpenWrt <strong>全屋分流</strong>架构部署后，日常还需兼顾 <strong>QUIC HTTP3</strong> 传输适配与 2026 机场推荐、稳定梯子推荐评测中强调的晚高峰（20:00—23:00）稳连规范：</p>
+      <ul>
+        <li><strong>重点看晚高峰低丢包与持续连接稳健度</strong>：选择配合软路由使用的 <strong>2026 机场推荐</strong> 或 <strong>稳定机场推荐</strong> 时，不要轻信白天的峰值测速，应在 20:00—23:00 观测长连接丢包率与抖动，确认跨海链路平稳后再承载全屋终端。</li>
+        <li><strong>固定 1 到 2 个常用地区节点，减少跨区跳变</strong>：在旁路由策略组中为常用访问固定 1 到 2 个低延迟地区节点，避免全屋设备频繁自动跳线导致流媒体锁区或账号风控。</li>
+        <li><strong>做好分流隔离，避免单一设备多客户端抢占端口</strong>：开启旁路由透明网关做全屋分流后，电脑、手机与电视端无需再同时运行本地代理客户端，防止同一设备多客户端或浏览器插件抢占端口引发环路与断流；若遇运营商晚高峰 UDP QoS 抑制 QUIC/HTTP3，可在网关策略中为关键业务保留 TCP/TLS 回退通道。</li>
+        <li><strong>坚持月付或短周期实测防跑路</strong>：筛选 <strong>靠谱机场推荐</strong> 与 <strong>稳定梯子推荐</strong> 时，优先通过月付或短周期完成真实家庭宽带环境压测，避免大额预付长周期套餐带来的资金风险。</li>
       </ul>
     
 
