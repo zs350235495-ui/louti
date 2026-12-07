@@ -53,6 +53,7 @@
 
 ## 核心技术白皮书与研报目录 (Research Whitepapers)
 
+- 2027 跨境网络工程深析：QUIC / MPQUIC / ATSSS 抗切换、HTTP/3 传输与全屋多设备分流实战: https://tizivpn.net/articles/quic-mpquic-atsss-http3-routing-engineering-2027.html
 - 2026机场推荐与梯子推荐流媒体指南：4K缓冲排查、画质掉码与跨区稳连实战: https://tizivpn.net/articles/2026-airport-ladder-streaming-guide.html
 - 2026机场推荐与梯子推荐新手避坑指南：术语扫盲、套餐选型与防跑路实操: https://tizivpn.net/articles/2026-airport-ladder-beginner-pitfalls-guide.html
 - 2026苹果iOS与Mac翻墙梯子及高速机场推荐指南: https://tizivpn.net/articles/apple-ios-macos-tvos-proxy-airport-ladder-2026.html
